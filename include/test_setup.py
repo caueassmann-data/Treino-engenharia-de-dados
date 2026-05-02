@@ -4,24 +4,24 @@ from sklearn.linear_model import LinearRegression
 import sys
 
 def test_setup():
-    print(f"Versão do Python: {sys.version}")
+    print(f"Python Version: {sys.version}")
     
-    # Teste Numpy
+    # Numpy Test
     arr = np.array([1, 2, 3, 4, 5])
-    print(f"Numpy: Array criado com sucesso. Média: {arr.mean()}")
+    print(f"Numpy: Array successfully created. Mean: {arr.mean()}")
     
-    # Teste Pandas
+    # Pandas Test
     df = pd.DataFrame({'A': [1, 2], 'B': [3, 4]})
-    print("Pandas: DataFrame criado com sucesso:")
+    print("Pandas: DataFrame successfully created:")
     print(df)
     
-    # Teste Scikit-Learn
+    # Scikit-Learn Test
     X = np.array([[1, 1], [1, 2], [2, 2], [2, 3]])
     y = np.dot(X, np.array([1, 2])) + 3
     model = LinearRegression().fit(X, y)
-    print(f"Scikit-Learn: Modelo treinado. Score: {model.score(X, y)}")
+    print(f"Scikit-Learn: Model trained. Score: {model.score(X, y)}")
     
-    print("\nAmbiente configurado corretamente!")
+    print("\nEnvironment configured correctly!")
 
 if __name__ == "__main__":
     test_setup()

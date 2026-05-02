@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 import sys
 import os
 
-# Adiciona a pasta include ao path para podermos importar os scripts
+# Add include folder to path for script imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../include')))
 
 from test_setup import test_setup
@@ -20,16 +20,16 @@ default_args = {
 }
 
 with DAG(
-    'teste_ambiente_astro',
+    'astro_environment_test',
     default_args=default_args,
-    description='Uma DAG simples para testar o ambiente Astro e bibliotecas',
-    schedule_interval=None,  # Execução manual
+    description='A simple DAG to test the Astro environment and libraries',
+    schedule=None,  # Manual execution
     catchup=False,
-    tags=['setup', 'teste'],
+    tags=['setup', 'test'],
 ) as dag:
 
     t1 = PythonOperator(
-        task_id='validar_bibliotecas',
+        task_id='validate_libraries',
         python_callable=test_setup,
     )
 
